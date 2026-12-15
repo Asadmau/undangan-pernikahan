@@ -42,13 +42,13 @@ declare global {
 }
 
 interface MusicPlayerProps {
-  playTrigger: number;
+  openTrigger: number;
 }
 
-export function MusicPlayer({ playTrigger }: MusicPlayerProps) {
+export function MusicPlayer({ openTrigger }: MusicPlayerProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YTPlayerInstance | null>(null);
-  const pendingPlayRef = useRef(false);
+  const hasAttemptedGestureRef = useRef(false);
 
   const [isReady, setIsReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -64,7 +64,7 @@ export function MusicPlayer({ playTrigger }: MusicPlayerProps) {
       playerRef.current = new window.YT.Player(containerRef.current, {
         videoId: WEDDING_DETAILS.music.youtubeId,
         playerVars: {
-          autoplay: 0,
+          autoplay: 1,
           controls: 0,
           disablekb: 1,
           fs: 0,
@@ -78,14 +78,13 @@ export function MusicPlayer({ playTrigger }: MusicPlayerProps) {
           onReady: () => {
             if (!mounted) return;
             setIsReady(true);
-            if (pendingPlayRef.current && playerRef.current) {
-              pendingPlayRef.current = false;
+            if (playerRef.current) {
               try {
                 playerRef.current.unMute();
                 playerRef.current.setVolume(80);
                 playerRef.current.playVideo();
               } catch {
-                // Ignore blocked autoplay
+                // Browser autoplay policy may require a user gesture first
               }
             }
           },
@@ -146,9 +145,12 @@ export function MusicPlayer({ playTrigger }: MusicPlayerProps) {
     };
   }, []);
 
+  // Ensure playback starts on first user gesture if browser blocked initial autoplay
   useEffect(() => {
-    if (playTrigger === 0) return;
-    if (playerRef.current && isReady) {
+    const handleFirstGesture = () => {
+      if (hasAttemptedGestureRef.current || isPlaying) return;
+      if (!playerRef.current || !isReady) return;
+      hasAttemptedGestureRef.current = true;
       try {
         playerRef.current.unMute();
         playerRef.current.setVolume(80);
@@ -156,17 +158,31 @@ export function MusicPlayer({ playTrigger }: MusicPlayerProps) {
       } catch {
         // Ignore playback error
       }
-    } else {
-      pendingPlayRef.current = true;
+    };
+
+    window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+    window.addEventListener('keydown', handleFirstGesture, { passive: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstGesture);
+      window.removeEventListener('keydown', handleFirstGesture);
+    };
+  }, [isPlaying, isReady]);
+
+  // Trigger play when user clicks "Buka Undangan"
+  useEffect(() => {
+    if (openTrigger === 0 || !playerRef.current || !isReady) return;
+    try {
+      playerRef.current.unMute();
+      playerRef.current.setVolume(80);
+      playerRef.current.playVideo();
+    } catch {
+      // Ignore playback error
     }
-  }, [playTrigger, isReady]);
+  }, [openTrigger, isReady]);
 
   const handleToggle = () => {
-    if (hasError) return;
-    if (!playerRef.current || !isReady) {
-      pendingPlayRef.current = true;
-      return;
-    }
+    if (hasError || !playerRef.current || !isReady) return;
     try {
       if (isPlaying) {
         playerRef.current.pauseVideo();
@@ -182,15 +198,13 @@ export function MusicPlayer({ playTrigger }: MusicPlayerProps) {
 
   return (
     <>
-      {/* Hidden YouTube player container (kept non-zero dimensions for reliable playback) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed bottom-0 right-0 -z-10 h-[200px] w-[200px] overflow-hidden opacity-0"
+        className="pointer-events-none fixed -left-[9999px] bottom-0 -z-10 h-[200px] w-[200px] overflow-hidden opacity-0"
       >
         <div ref={containerRef} />
       </div>
 
-      {/* Compact floating audio control (<= 44px height) */}
       <div className="fixed right-4 bottom-4 z-40 flex items-center gap-2">
         {hasError ? (
           <a

@@ -74,9 +74,10 @@ export const WEDDING_DETAILS = {
       accountHolder: 'MAULANA NABHAN ARRAFI',
     },
   ],
+  whatsappNumber: '6285156016392',
   music: {
-    youtubeId: 'd15xYCazWwE',
-    youtubeUrl: 'https://youtu.be/s6H6ffS6zJI?si=V79hSfejgUyJRQ3I',
+    youtubeId: 's6H6ffS6zJI',
+    youtubeUrl: 'https://youtu.be/s6H6ffS6zJI?si=CKrH4SbDCCnaH7Oo',
     title: 'Musik Latar Undangan',
   },
 };

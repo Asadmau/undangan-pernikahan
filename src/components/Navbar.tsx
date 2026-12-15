@@ -2,7 +2,7 @@ import { WEDDING_DETAILS } from '../data/weddingDetails';
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E5DDD0] bg-[#FAF8F4]/95 backdrop-blur-sm">
+    <header className="md:sticky md:top-0 z-40 border-b border-[#E5DDD0] bg-[#FAF8F4]/95 backdrop-blur-sm">
       <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-8 px-5 sm:px-8">
         <a
           href="#sampul"

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Send, CheckCircle2, AlertCircle, MessageCircle } from 'lucide-react';
+import { WEDDING_DETAILS } from '../data/weddingDetails';
 import type { AttendanceStatus, RsvpEntry, RsvpStats } from '../types/wedding';
 
 const LOCAL_STORAGE_KEY = 'maulana_tri_rsvp_static_v1';
@@ -96,7 +97,7 @@ export function RsvpSection({ initialGuestName }: RsvpSectionProps) {
       ? `\n\nUcapan & Doa:\n"${message.trim()}"`
       : '';
     const text = `Assalamu'alaikum Maulana & Tri Wahyuni,\n\nSaya *${sender}* mengonfirmasi kehadiran pernikahan pada Selasa, 29 Desember 2026:\nStatus: *${statusText}${guestText}*${wishText}`;
-    return `https://wa.me/6285156016392?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/${WEDDING_DETAILS.whatsappNumber}?text=${encodeURIComponent(text)}`;
   }, [name, attendance, guestCount, message]);
 
   const handleSubmit = (e: React.FormEvent) => {

@@ -42,7 +42,7 @@ export default function App() {
         isOpen={isGuestModalOpen}
         onClose={() => setIsGuestModalOpen(false)}
       />
-      <MusicPlayer playTrigger={musicPlayTrigger} />
+      <MusicPlayer openTrigger={musicPlayTrigger} />
     </div>
   );
 }
