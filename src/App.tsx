@@ -4,7 +4,7 @@ import { HeroSection } from './components/HeroSection';
 import { CoupleSection } from './components/CoupleSection';
 import { EventsSection } from './components/EventsSection';
 import { GallerySection } from './components/GallerySection';
-import { GiftSection } from './components/GiftSection';
+// import { GiftSection } from './components/GiftSection';
 import { RsvpSection } from './components/RsvpSection';
 import { Footer } from './components/Footer';
 import { GuestLinkModal } from './components/GuestLinkModal';
@@ -34,7 +34,7 @@ export default function App() {
         <CoupleSection />
         <EventsSection />
         <GallerySection />
-        <GiftSection />
+        {/* <GiftSection /> */}
         <RsvpSection initialGuestName={guestName} />
       </main>
       <Footer onOpenGuestLinkModal={() => setIsGuestModalOpen(true)} />
