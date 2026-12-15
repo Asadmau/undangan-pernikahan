@@ -76,7 +76,7 @@ export const WEDDING_DETAILS = {
   ],
   music: {
     youtubeId: 'd15xYCazWwE',
-    youtubeUrl: 'https://youtu.be/s6H6ffS6zJI?si=ZrM-ldlGMwwOIYdr',
+    youtubeUrl: 'https://youtu.be/s6H6ffS6zJI?si=V79hSfejgUyJRQ3I',
     title: 'Musik Latar Undangan',
   },
 };
