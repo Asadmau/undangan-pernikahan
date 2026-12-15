@@ -1,0 +1,6 @@
+{
+  "name": "Undangan Pernikahan Maulana & Tri Wahyuni",
+  "description": "Undangan digital pernikahan Maulana Nabhan Arrafi, S.Kom. & Tri Wahyuni — Selasa, 29 Desember 2026 di Kabupaten Kediri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
