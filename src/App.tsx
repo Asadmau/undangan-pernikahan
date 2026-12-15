@@ -4,12 +4,15 @@ import { HeroSection } from './components/HeroSection';
 import { CoupleSection } from './components/CoupleSection';
 import { EventsSection } from './components/EventsSection';
 import { GallerySection } from './components/GallerySection';
+import { GiftSection } from './components/GiftSection';
 import { RsvpSection } from './components/RsvpSection';
 import { Footer } from './components/Footer';
 import { GuestLinkModal } from './components/GuestLinkModal';
+import { MusicPlayer } from './components/MusicPlayer';
 
 export default function App() {
   const [isGuestModalOpen, setIsGuestModalOpen] = useState(false);
+  const [musicPlayTrigger, setMusicPlayTrigger] = useState(0);
 
   const guestName = useMemo(() => {
     if (typeof window === 'undefined') return null;
@@ -24,10 +27,14 @@ export default function App() {
     <div className="min-h-screen bg-[#FAF8F4] text-[#1D1B18]">
       <Navbar />
       <main>
-        <HeroSection guestName={guestName} />
+        <HeroSection
+          guestName={guestName}
+          onOpenInvitation={() => setMusicPlayTrigger((prev) => prev + 1)}
+        />
         <CoupleSection />
         <EventsSection />
         <GallerySection />
+        <GiftSection />
         <RsvpSection initialGuestName={guestName} />
       </main>
       <Footer onOpenGuestLinkModal={() => setIsGuestModalOpen(true)} />
@@ -35,6 +42,7 @@ export default function App() {
         isOpen={isGuestModalOpen}
         onClose={() => setIsGuestModalOpen(false)}
       />
+      <MusicPlayer playTrigger={musicPlayTrigger} />
     </div>
   );
 }

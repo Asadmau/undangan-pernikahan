@@ -26,9 +26,10 @@ function getCountdownParts(targetIso: string): CountdownParts {
 
 interface HeroSectionProps {
   guestName: string | null;
+  onOpenInvitation: () => void;
 }
 
-export function HeroSection({ guestName }: HeroSectionProps) {
+export function HeroSection({ guestName, onOpenInvitation }: HeroSectionProps) {
   const [countdown, setCountdown] = useState<CountdownParts>(() =>
     getCountdownParts(WEDDING_DETAILS.eventDateIso),
   );
@@ -122,6 +123,7 @@ export function HeroSection({ guestName }: HeroSectionProps) {
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href="#mempelai"
+                  onClick={onOpenInvitation}
                   className="inline-flex items-center gap-2 rounded-md bg-[#1B2430] px-6 py-3 text-sm font-medium text-[#FAF8F4] hover:bg-[#2A3748] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B5E34]"
                 >
                   <span>Buka Undangan</span>

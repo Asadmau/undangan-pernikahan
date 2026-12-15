@@ -47,6 +47,9 @@ export function Footer({ onOpenGuestLinkModal }: FooterProps) {
             <a href="#galeri" className="hover:text-[#1D1B18] transition-colors">
               Galeri
             </a>
+            <a href="#tanda-kasih" className="hover:text-[#1D1B18] transition-colors">
+              Tanda Kasih
+            </a>
             <a href="#ucapan" className="hover:text-[#1D1B18] transition-colors">
               Ucapan &amp; RSVP
             </a>

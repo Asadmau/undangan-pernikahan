@@ -60,4 +60,23 @@ export const WEDDING_DETAILS = {
       notes: 'Ramah tamah serta doa restu bersama keluarga, sahabat, dan tamu undangan.',
     },
   ] satisfies WeddingEventInfo[],
+  giftAccounts: [
+    {
+      id: 'bca',
+      bankName: 'Bank BCA',
+      accountNumber: '2180706154',
+      accountHolder: 'MAULANA NABHAN ARRAFI',
+    },
+    {
+      id: 'bri',
+      bankName: 'Bank BRI',
+      accountNumber: '0007 0108 1268 502',
+      accountHolder: 'MAULANA NABHAN ARRAFI',
+    },
+  ],
+  music: {
+    youtubeId: 'd15xYCazWwE',
+    youtubeUrl: 'https://youtu.be/d15xYCazWwE?si=PHilQfM7KSk5BwMA',
+    title: 'Musik Latar Undangan',
+  },
 };

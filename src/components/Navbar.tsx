@@ -34,6 +34,12 @@ export function Navbar() {
             Galeri
           </a>
           <a
+            href="#tanda-kasih"
+            className="hover:text-[#1D1B18] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Tanda Kasih
+          </a>
+          <a
             href="#ucapan"
             className="hover:text-[#1D1B18] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >
